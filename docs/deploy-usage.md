@@ -66,9 +66,8 @@ protocol that supports both web browser and native client access.
 
 DCV key characteristics:
 
-- **Console sessions only** — In DCV mode the desktop display (`:1`) is served by Xorg
-  with the dummy video driver instead of Xvfb, so DCV clients can use multiple monitors.
-  `MAX_RES` (default `15360x8640`) caps the combined size of all monitors.
+- **Console sessions only** — In DCV mode the desktop display (`:1`) is served by Xdcv,
+  DCV's own X server, instead of Xvfb, so DCV clients can use up to 4 monitors.
 - **Web access** — Served on port 3000 behind nginx, same as Selkies. The web endpoint
   is unauthenticated.
 - **Native client** — A separate dcvserver instance on port 8443 provides

@@ -13,9 +13,7 @@ printf "${DISPLAY_DPI:-96}" >/run/s6/container_environment/DISPLAY_DPI
 printf "${DISPLAY_CDEPTH:-24}" >/run/s6/container_environment/DISPLAY_CDEPTH
 printf "/tmp/.XDG" >/run/s6/container_environment/XDG_RUNTIME_DIR
 
-# Selkies input interposer + fake libudev. Not in DCV mode: the DCV server and
-# agents inherit the container LD_PRELOAD and handle input themselves.
-if [[ -z ${NO_GAMEPAD+x} ]] && [ "${REMOTE_PROTOCOL}" != "dcv" ]; then
+if [[ -z ${NO_GAMEPAD+x} ]]; then
 	printf "/usr/lib/selkies_input_interposer.so:/opt/lib/libudev.so.1.0.0-fake" >/run/s6/container_environment/LD_PRELOAD
 fi
 

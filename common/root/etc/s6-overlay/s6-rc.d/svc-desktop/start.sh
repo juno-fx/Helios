@@ -22,8 +22,8 @@ if [ "${REMOTE_PROTOCOL}" != "dcv" ]; then
 fi
 
 # set sane resolution before starting apps. Xvfb (Selkies) only: its single
-# output is named "screen". In DCV mode the Xorg dummy config already starts at
-# 1024x768 and DCV owns the RandR layout from then on.
+# output is named "screen". In DCV mode the display is Xdcv, whose outputs DCV
+# sizes to the connected client.
 if [ "${REMOTE_PROTOCOL}" != "dcv" ]; then
 	s6-setuidgid ${USER} xrandr --newmode "1024x768" 63.50 1024 1072 1176 1328 768 771 775 798 -hsync +vsync
 	s6-setuidgid ${USER} xrandr --addmode screen "1024x768"
