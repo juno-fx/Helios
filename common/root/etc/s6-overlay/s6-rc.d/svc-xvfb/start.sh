@@ -64,6 +64,12 @@ Section "ServerFlags"
 	Option "AutoAddDevices" "false"
 	Option "AutoEnableDevices" "false"
 	Option "DontVTSwitch" "true"
+	# Never attach real GPUs (/dev/dri) as secondary screens. On a GPU node
+	# Xorg would otherwise probe the card, load modesetting/nvidia for it and
+	# try to become DRM master on a device shared with other pods. GPU
+	# rendering stays with VirtualGL (startwm.sh), not the X server.
+	Option "AutoAddGPU" "false"
+	Option "AutoBindGPU" "false"
 EndSection
 
 Section "Device"
