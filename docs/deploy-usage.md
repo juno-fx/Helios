@@ -66,8 +66,9 @@ protocol that supports both web browser and native client access.
 
 DCV key characteristics:
 
-- **Console sessions only** — DCV connects to the same Xvfb display as Selkies. Both
-  protocols show the same desktop.
+- **Console sessions only** — In DCV mode the desktop display (`:1`) is served by Xdcv,
+  DCV's own X server, instead of Xvfb, so DCV clients can use up to 4 monitors.
+  The Xvfb-only settings `MAX_RES`, `DISPLAY_CDEPTH` and `DRINODE` have no effect in DCV mode.
 - **Web access** — Served on port 3000 behind nginx, same as Selkies. The web endpoint
   is unauthenticated.
 - **Native client** — A separate dcvserver instance on port 8443 provides
@@ -76,7 +77,9 @@ DCV key characteristics:
 - **iframe embedding** — DCV web client supports iframe embedding from any origin (CORS
   headers are set, `X-Frame-Options` is stripped).
 - **No GPU sharing** — DCV-GL is installed but the console session does not use it.
-  GPU acceleration is handled by VirtualGL (same as Selkies).
+  GPU acceleration is handled by VirtualGL (same as Selkies). Xdcv has no DRI3 render
+  node, so with `DISABLE_VGL=true` OpenGL falls back to software rendering unless Zink
+  is enabled (`DISABLE_ZINK=false`).
 
 !!! info "DCV Licensing"
 
