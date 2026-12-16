@@ -128,8 +128,8 @@ RUN chmod +x /usr/bin/thunar \
 # copy in distro specific custom rootfs changes
 COPY ${SRC}/root/ /
 
-# set permissions
-RUN chmod -R 7777 /etc/s6-overlay/s6-rc.d/
+# set permissions: scripts stay executable, but not world-writable (the services run as root)
+RUN chmod -R 0755 /etc/s6-overlay/s6-rc.d/
 
 # add license file
 COPY LICENSE /LICENSE
