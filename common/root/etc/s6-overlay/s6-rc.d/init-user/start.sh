@@ -61,6 +61,16 @@ fi
 
 printf "/home/${USER}" >/run/s6/container_environment/HOME
 
+# Create the usual per-user folders owned by the user before any root service runs. svc-dcv, the
+# NVIDIA driver (~/.nv) and dbus-launch (~/.dbus) run as root with HOME set to this home and would
+# otherwise create them root-owned, after which the user's own apps cannot write there (for example
+# ~/.local/share, ~/.local/state, ~/.cache). Existing folders are left as they are.
+for dir in .config .cache .local .local/share .local/state .local/bin .nv .dbus; do
+	if [ ! -e "/home/${USER}/${dir}" ]; then
+		install -d -o "$USER" -g "$GID" -m 0755 "/home/${USER}/${dir}"
+	fi
+done
+
 # set the users password
 if [ -z "$PASSWORD" ]; then
 	echo "No password configured for user $USER, skipping password setup"
