@@ -2,7 +2,7 @@
 set -e
 
 mkdir -p /run/dbus
-chown ${USER}:${USER} /run/dbus
+chown "${USER}:${GID:-${UID}}" /run/dbus
 
 exec s6-setuidgid ${USER} \
 	dbus-daemon \

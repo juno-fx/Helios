@@ -38,7 +38,7 @@ else
 	echo "Xcursor.theme: breeze" >"${HOME}/.Xresources"
 	xrdb "${HOME}/.Xresources"
 fi
-chown ${USER}:${USER} "${HOME}/.Xresources"
+chown "${USER}:${GID:-${UID}}" "${HOME}/.Xresources"
 
 # run
 cd $HOME
