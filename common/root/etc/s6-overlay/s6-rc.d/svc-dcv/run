@@ -73,7 +73,7 @@ s6-setuidgid "${USER}" pactl set-default-sink output
 # then cannot create the FIFO inside it and the mic reports Unavailable.
 # Hand that one directory to the user.
 mkdir -p "${DCV_HOME}/.cache/NICE/dcv"
-chown "${USER}:" "${DCV_HOME}/.cache/NICE/dcv"
+chown "${USER}:${GID:-${UID}}" "${DCV_HOME}/.cache/NICE/dcv"
 
 # Recording apps should default to the DCV virtual microphone once the
 # agent creates it — otherwise the first source (a sink monitor) is the
