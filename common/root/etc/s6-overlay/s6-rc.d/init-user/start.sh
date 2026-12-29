@@ -59,6 +59,27 @@ else
 	fi
 fi
 
+# add the user to any supplementary groups, given as "name:gid,name:gid"
+read -ra posix_groups <<<"${POSIX_GROUPS//[,[:space:]]/ }"
+for entry in "${posix_groups[@]}"; do
+	# skip anything that isn't <name>:<gid>
+	if [[ ! "$entry" =~ ^([^:]+):(0|[1-9][0-9]*)$ ]]; then
+		echo "WARNING: ignoring invalid POSIX_GROUPS entry '$entry', expected <name>:<gid>"
+		continue
+	fi
+	group_name="${BASH_REMATCH[1]}"
+	group_id="${BASH_REMATCH[2]}"
+
+	# usermod needs the group to exist in this container, so create it if the gid is new
+	if ! getent group "$group_id" >/dev/null; then
+		# if the name is taken (e.g. render), use a generated one since only the gid matters
+		groupadd -g "$group_id" "$group_name" || groupadd -g "$group_id" "group$group_id" || true
+	fi
+
+	# warn instead of failing so a bad group can't block startup
+	usermod -aG "$group_id" "$USER" || echo "WARNING: could not add $USER to $entry"
+done
+
 printf "/home/${USER}" >/run/s6/container_environment/HOME
 
 # set the users password
