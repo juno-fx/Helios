@@ -129,6 +129,7 @@ nav:
             - Examples:
                 - install-firefox.md
                 - install-htop.md
+                - install-davinci-resolve.md
           - Filesystem:
             - rootfs.md
             - Examples:
